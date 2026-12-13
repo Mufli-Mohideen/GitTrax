@@ -14,3 +14,31 @@
   margin-top: 0.5rem;
   color: var(--text-muted);
 }
+
+.api-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 2rem;
+  padding: 0.5rem 0.875rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.api-status__dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--text-muted);
+}
+
+.api-status__dot--online {
+  background: var(--success);
+}
+
+.api-status__dot--offline {
+  background: var(--danger);
+}

@@ -1,0 +1,24 @@
+{
+  "name": "gittrax",
+  "private": true,
+  "version": "0.1.0",
+  "description": "GitTrax monorepo: React frontend and .NET backend",
+  "workspaces": [
+    "apps/web"
+  ],
+  "scripts": {
+    "dev": "concurrently -n api,web -c blue,magenta \"npm:dev:api\" \"npm:dev:web\"",
+    "dev:api": "dotnet watch --project apps/api/src/GitTrax.Api --launch-profile http",
+    "dev:web": "npm run dev -w @gittrax/web",
+    "build": "npm run build:api && npm run build:web",
+    "build:api": "dotnet build GitTrax.sln -c Release",
+    "build:web": "npm run build -w @gittrax/web",
+    "lint": "npm run lint -w @gittrax/web"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
