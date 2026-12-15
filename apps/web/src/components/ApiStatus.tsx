@@ -1,40 +1,37 @@
 import { useEffect, useState } from 'react'
+import { Box, Stack, Typography } from '@mui/material'
 import { getHealth, type HealthResponse } from '../api/health'
 
 type Status =
   | { state: 'loading' }
   | { state: 'online'; health: HealthResponse }
-  | { state: 'offline'; error: string }
+  | { state: 'offline' }
 
+const dotColor = { loading: 'text.disabled', online: 'success.main', offline: 'error.main' }
+
+/** Shows whether the local GitTrax API (apps/api) is reachable. */
 export function ApiStatus() {
   const [status, setStatus] = useState<Status>({ state: 'loading' })
 
   useEffect(() => {
     const controller = new AbortController()
-
     getHealth(controller.signal)
       .then((health) => setStatus({ state: 'online', health }))
-      .catch((error: unknown) => {
-        if (controller.signal.aborted) return
-        setStatus({
-          state: 'offline',
-          error: error instanceof Error ? error.message : 'Unknown error',
-        })
+      .catch(() => {
+        if (!controller.signal.aborted) setStatus({ state: 'offline' })
       })
-
     return () => controller.abort()
   }, [])
 
   return (
-    <section className="api-status" aria-live="polite">
-      <span className={`api-status__dot api-status__dot--${status.state}`} />
-      {status.state === 'loading' && <span>Checking API…</span>}
-      {status.state === 'online' && (
-        <span>
-          {status.health.service} is {status.health.status.toLowerCase()} (v{status.health.version})
-        </span>
-      )}
-      {status.state === 'offline' && <span>API unreachable: {status.error}</span>}
-    </section>
+    <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }} aria-live="polite">
+      <Box sx={{ width: 8, height: 8, borderRadius: '50%', bgcolor: dotColor[status.state] }} />
+      <Typography variant="body2" color="text.secondary">
+        {status.state === 'loading' && 'Checking local API…'}
+        {status.state === 'online' &&
+          `${status.health.service} is ${status.health.status.toLowerCase()} (v${status.health.version})`}
+        {status.state === 'offline' && 'Local API is not running. The prototype uses local demonstration data.'}
+      </Typography>
+    </Stack>
   )
 }

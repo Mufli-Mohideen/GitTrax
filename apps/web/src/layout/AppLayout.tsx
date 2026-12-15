@@ -1,12 +1,17 @@
 import { useState } from 'react'
 import { AppBar, Box, Drawer, IconButton, Toolbar, Typography } from '@mui/material'
 import { Menu } from 'lucide-react'
-import { Outlet } from 'react-router'
+import { Outlet, useLocation } from 'react-router'
+import { ConnectGitHubPrompt } from '../components/ConnectGitHubPrompt'
+import { useGitHubConnection } from '../context/githubConnection'
 import { SIDEBAR_WIDTH } from '../theme'
 import { Sidebar } from './Sidebar'
 
 export function AppLayout() {
   const [mobileOpen, setMobileOpen] = useState(false)
+  const { status } = useGitHubConnection()
+  const { pathname } = useLocation()
+  const requiresConnection = status !== 'connected' && pathname !== '/settings'
 
   return (
     <Box sx={{ display: 'flex', minHeight: '100vh' }}>
@@ -69,7 +74,7 @@ export function AppLayout() {
         }}
       >
         <Box sx={{ maxWidth: 1200, mx: 'auto' }}>
-          <Outlet />
+          {requiresConnection ? <ConnectGitHubPrompt /> : <Outlet />}
         </Box>
       </Box>
     </Box>

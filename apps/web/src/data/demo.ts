@@ -40,3 +40,22 @@ export const analysis: AnalysisSummary = {
   periodEnd: '2025-12-31',
   lastAnalysed: '2026-01-06',
 }
+
+export interface Repository {
+  name: string
+  language: string
+  commits: number
+  pullRequests: number
+}
+
+/** Repositories included in the analysis. Totals match `analysis`. */
+export const repositories: Repository[] = [
+  { name: 'taskflow-api', language: 'C#', commits: 86, pullRequests: 21 },
+  { name: 'taskflow-web', language: 'TypeScript', commits: 64, pullRequests: 16 },
+  { name: 'pantry-planner', language: 'Python', commits: 48, pullRequests: 11 },
+  { name: 'ledger-cli', language: 'Go', commits: 37, pullRequests: 8 },
+  { name: 'weather-insights', language: 'TypeScript', commits: 29, pullRequests: 7 },
+  { name: 'markdown-notes', language: 'Rust', commits: 22, pullRequests: 5 },
+  { name: 'open-transit-sdk', language: 'Kotlin', commits: 18, pullRequests: 4 },
+  { name: 'budget-sync', language: 'Python', commits: 8, pullRequests: 2 },
+]
