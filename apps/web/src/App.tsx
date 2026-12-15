@@ -15,7 +15,7 @@ function App() {
         <Routes>
           <Route element={<AppLayout />}>
             <Route index element={<OverviewPage />} />
-            <Route path="practices" element={<PracticesPage />} />
+            <Route path="practices/:areaId?" element={<PracticesPage />} />
             <Route path="trends" element={<TrendsPage />} />
             <Route path="evidence" element={<EvidencePage />} />
             <Route path="recommendations" element={<RecommendationsPage />} />
