@@ -1,4 +1,5 @@
-import { Box } from '@mui/material'
+import { useState } from 'react'
+import { Box, Typography } from '@mui/material'
 import {
   Bar,
   BarChart,
@@ -13,6 +14,7 @@ import {
   YAxis,
 } from 'recharts'
 import { ChartPanel } from '../components/charts/ChartPanel'
+import { DateRangeSelector, type MonthRange } from '../components/charts/DateRangeSelector'
 import { axisProps, chartMargin, gridProps, legendProps, tooltipProps, xAxisProps } from '../components/charts/chartStyles'
 import { DemoDataNotice } from '../components/DemoDataNotice'
 import { PageHeader } from '../components/PageHeader'
@@ -20,7 +22,12 @@ import { monthlyActivity, sumBy, type MonthlyActivity } from '../data/trends'
 import { chartColors } from '../theme'
 
 export function TrendsPage() {
-  const data = monthlyActivity
+  const [range, setRange] = useState<MonthRange>({ from: 0, to: monthlyActivity.length - 1 })
+  const data = monthlyActivity.slice(range.from, range.to + 1)
+  const rangeLabel =
+    range.from === range.to
+      ? `${data[0].label} 2025`
+      : `${data[0].label}–${data[data.length - 1].label} 2025`
 
   return (
     <>
@@ -29,6 +36,22 @@ export function TrendsPage() {
         description="How observed engineering-practice patterns changed across the analysis period."
       />
       <DemoDataNotice />
+
+      <Box
+        sx={{
+          display: 'flex',
+          flexWrap: 'wrap',
+          gap: 2,
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          mb: 2.5,
+        }}
+      >
+        <DateRangeSelector months={monthlyActivity} value={range} onChange={setRange} />
+        <Typography variant="body2" color="text.secondary" aria-live="polite">
+          Showing {rangeLabel} · {data.length} {data.length === 1 ? 'month' : 'months'}
+        </Typography>
+      </Box>
 
       <Box sx={{ display: 'grid', gap: 2.5, gridTemplateColumns: { xs: '1fr', lg: '1fr 1fr' } }}>
         <Box sx={{ gridColumn: { lg: '1 / -1' } }}>
@@ -56,7 +79,7 @@ function CoverageChart({ data }: ChartProps) {
     <ChartPanel
       title="Test coverage of changed code"
       description="Share of changed executable production lines covered by tests, by month."
-      summary={{ value: `${average}%`, label: 'average for period' }}
+      summary={{ value: `${average}%`, label: 'average for range' }}
     >
       <ResponsiveContainer width="100%" height="100%">
         <LineChart data={data} margin={chartMargin}>
