@@ -1,6 +1,15 @@
 # GitTrax
 
-GitTrax is a monorepo containing a React frontend and a .NET backend.
+GitTrax is an early-stage academic research prototype that helps individual software
+developers understand what their historical GitHub activity suggests about their
+engineering practices: problem resolution, code quality and maintainability, test coverage
+maintenance, code-review follow-through and code-review participation.
+
+GitHub activity is treated as evidence of observed patterns, not as proof of competence.
+The current frontend uses fictional demonstration data and a simulated GitHub connection.
+See [apps/web/README.md](apps/web/README.md) for details.
+
+The repository is a monorepo containing a React frontend and a .NET backend.
 
 ## Repository layout
 
@@ -8,7 +17,7 @@ GitTrax is a monorepo containing a React frontend and a .NET backend.
 GitTrax/
 ├── apps/
 │   ├── api/        # .NET 9 Web API (backend)
-│   └── web/        # React + TypeScript + Vite (frontend)
+│   └── web/        # React + TypeScript + Vite + MUI (frontend)
 ├── docs/           # Project documentation
 ├── GitTrax.sln     # .NET solution
 └── package.json    # Root scripts for the monorepo
