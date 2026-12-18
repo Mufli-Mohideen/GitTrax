@@ -9,10 +9,11 @@ import {
   Stack,
   Typography,
 } from '@mui/material'
-import { GitBranch, Waypoints } from 'lucide-react'
+import { GitBranch } from 'lucide-react'
 import { NavLink, useLocation } from 'react-router'
 import { useGitHubConnection } from '../context/githubConnection'
 import { developer } from '../data/demo'
+import { Logo } from './Logo'
 import { navItems } from './navigation'
 
 interface SidebarProps {
@@ -30,29 +31,9 @@ export function Sidebar({ onNavigate }: SidebarProps) {
 
   return (
     <Box sx={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
-      <Stack direction="row" spacing={1.25} sx={{ alignItems: 'center', px: 2.5, py: 2.5 }}>
-        <Box
-          sx={{
-            width: 32,
-            height: 32,
-            borderRadius: 1.5,
-            bgcolor: 'primary.main',
-            color: 'primary.contrastText',
-            display: 'grid',
-            placeItems: 'center',
-          }}
-        >
-          <Waypoints size={18} strokeWidth={2.25} />
-        </Box>
-        <Box>
-          <Typography sx={{ fontWeight: 700, fontSize: '1.05rem', lineHeight: 1.2 }}>
-            GitTrax
-          </Typography>
-          <Typography variant="caption" color="text.secondary">
-            Research prototype
-          </Typography>
-        </Box>
-      </Stack>
+      <Box sx={{ px: 2.5, py: 2.5 }}>
+        <Logo />
+      </Box>
 
       <Divider />
 
@@ -121,7 +102,9 @@ export function Sidebar({ onNavigate }: SidebarProps) {
       <Divider />
 
       <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center', px: 2.5, py: 2 }}>
-        <Avatar sx={{ width: 34, height: 34, bgcolor: 'primary.light', color: 'primary.dark', fontSize: '0.8125rem', fontWeight: 600 }}>
+        <Avatar
+          sx={{ width: 34, height: 34, bgcolor: 'primary.light', color: 'primary.dark', fontSize: '0.8125rem', fontWeight: 600 }}
+        >
           {developer.initials}
         </Avatar>
         <Box sx={{ minWidth: 0 }}>

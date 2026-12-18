@@ -1,17 +1,22 @@
-import { useState } from 'react'
-import { AppBar, Box, Drawer, IconButton, Toolbar, Typography } from '@mui/material'
+import { useEffect, useState } from 'react'
+import { AppBar, Box, Drawer, IconButton, Toolbar } from '@mui/material'
 import { Menu } from 'lucide-react'
 import { Outlet, useLocation } from 'react-router'
 import { ConnectGitHubPrompt } from '../components/ConnectGitHubPrompt'
 import { useGitHubConnection } from '../context/githubConnection'
 import { SIDEBAR_WIDTH } from '../theme'
+import { Logo } from './Logo'
 import { Sidebar } from './Sidebar'
 
 export function AppLayout() {
   const [mobileOpen, setMobileOpen] = useState(false)
   const { status } = useGitHubConnection()
-  const { pathname } = useLocation()
+  const { pathname, hash } = useLocation()
   const requiresConnection = status !== 'connected' && pathname !== '/settings'
+
+  useEffect(() => {
+    if (!hash) window.scrollTo({ top: 0, behavior: 'instant' })
+  }, [pathname, hash])
 
   return (
     <Box sx={{ display: 'flex', minHeight: '100vh' }}>
@@ -30,7 +35,7 @@ export function AppLayout() {
           <IconButton edge="start" aria-label="Open navigation" onClick={() => setMobileOpen(true)}>
             <Menu size={20} />
           </IconButton>
-          <Typography sx={{ fontWeight: 700 }}>GitTrax</Typography>
+          <Logo showTagline={false} />
         </Toolbar>
       </AppBar>
 

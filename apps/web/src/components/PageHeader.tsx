@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { useEffect, type ReactNode } from 'react'
 import { Box, Stack, Typography } from '@mui/material'
 
 interface PageHeaderProps {
@@ -8,6 +8,10 @@ interface PageHeaderProps {
 }
 
 export function PageHeader({ title, description, actions }: PageHeaderProps) {
+  useEffect(() => {
+    document.title = `${title} · GitTrax`
+  }, [title])
+
   return (
     <Stack
       direction={{ xs: 'column', sm: 'row' }}

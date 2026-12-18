@@ -1,21 +1,16 @@
-:root {
-  --bg: #fafbfb;
-  --surface: #ffffff;
-  --border: #e4e7eb;
-  --text: #1f2328;
-  --text-muted: #59636e;
-  --accent: #0f766e;
-  --success: #15803d;
-  --danger: #b91c1c;
+/* Global styles are provided by the MUI theme (src/theme.ts) and CssBaseline. */
+
+html {
+  scroll-behavior: smooth;
 }
 
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
-body {
-  margin: 0;
-  min-height: 100vh;
+:focus-visible {
+  outline: 2px solid #0f766e;
+  outline-offset: 2px;
 }

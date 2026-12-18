@@ -227,7 +227,11 @@ export function EvidencePage() {
                           updateParam('record', record.id)
                         }
                       }}
-                      sx={{ cursor: 'pointer', '& td': { py: 1.25 } }}
+                      sx={{
+                        cursor: 'pointer',
+                        '& td': { py: 1.25 },
+                        '&:focus-visible': { outline: '2px solid', outlineColor: 'primary.main', outlineOffset: -2 },
+                      }}
                     >
                       <TableCell sx={{ whiteSpace: 'nowrap', color: 'text.secondary' }}>{formatDate(record.date)}</TableCell>
                       <TableCell sx={{ fontFamily: monospace, fontSize: '0.8125rem' }}>{record.repository}</TableCell>
