@@ -12,6 +12,7 @@ import {
 import { GitBranch } from 'lucide-react'
 import { NavLink, useLocation } from 'react-router'
 import { useGitHubConnection } from '../context/githubConnection'
+import { gh } from '../theme'
 import { developer } from '../data/demo'
 import { Logo } from './Logo'
 import { navItems } from './navigation'
@@ -51,7 +52,7 @@ export function Sidebar({ onNavigate }: SidebarProps) {
                 mb: 0.25,
                 py: 0.875,
                 position: 'relative',
-                color: active ? 'primary.dark' : 'text.secondary',
+                color: active ? 'text.primary' : 'text.secondary',
                 '&::before': {
                   content: '""',
                   position: 'absolute',
@@ -60,7 +61,7 @@ export function Sidebar({ onNavigate }: SidebarProps) {
                   bottom: 8,
                   width: 3,
                   borderRadius: '0 3px 3px 0',
-                  bgcolor: active ? 'primary.main' : 'transparent',
+                  bgcolor: active ? gh.accent.emphasis : 'transparent',
                 },
               }}
             >
@@ -103,7 +104,7 @@ export function Sidebar({ onNavigate }: SidebarProps) {
 
       <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center', px: 2.5, py: 2 }}>
         <Avatar
-          sx={{ width: 34, height: 34, bgcolor: 'primary.light', color: 'primary.dark', fontSize: '0.8125rem', fontWeight: 600 }}
+          sx={{ width: 34, height: 34, bgcolor: gh.accent.subtle, color: 'primary.main', border: 1, borderColor: gh.accent.muted, fontSize: '0.8125rem', fontWeight: 600 }}
         >
           {developer.initials}
         </Avatar>

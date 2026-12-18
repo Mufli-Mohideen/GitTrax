@@ -6,6 +6,7 @@ import { DemoDataNotice } from '../components/DemoDataNotice'
 import { PageHeader } from '../components/PageHeader'
 import { assessments } from '../data/assessments'
 import { analysis, developer } from '../data/demo'
+import { gh } from '../theme'
 import { formatDate } from '../utils/format'
 
 const stats = [
@@ -34,7 +35,7 @@ export function OverviewPage() {
           sx={{ p: 2.5, alignItems: { sm: 'center' }, justifyContent: 'space-between' }}
         >
           <Stack direction="row" spacing={2} sx={{ alignItems: 'center' }}>
-            <Avatar sx={{ width: 52, height: 52, bgcolor: 'primary.light', color: 'primary.dark', fontWeight: 600 }}>
+            <Avatar sx={{ width: 52, height: 52, bgcolor: gh.accent.subtle, color: 'primary.main', border: 1, borderColor: gh.accent.muted, fontWeight: 600 }}>
               {developer.initials}
             </Avatar>
             <Box>
@@ -64,6 +65,7 @@ export function OverviewPage() {
             gridTemplateColumns: { xs: '1fr 1fr', md: 'repeat(4, 1fr)' },
             borderTop: 1,
             borderColor: 'divider',
+            bgcolor: gh.canvas.subtle,
           }}
         >
           {stats.map(({ label, value, icon: Icon }, index) => (

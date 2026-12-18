@@ -1,5 +1,6 @@
 import { Box, Stack, Typography } from '@mui/material'
 import { Waypoints } from 'lucide-react'
+import { gh } from '../theme'
 
 export function Logo({ showTagline = true }: { showTagline?: boolean }) {
   return (
@@ -9,8 +10,8 @@ export function Logo({ showTagline = true }: { showTagline?: boolean }) {
           width: 30,
           height: 30,
           borderRadius: 1.5,
-          bgcolor: 'primary.main',
-          color: 'primary.contrastText',
+          bgcolor: gh.accent.emphasis,
+          color: '#ffffff',
           display: 'grid',
           placeItems: 'center',
           flexShrink: 0,

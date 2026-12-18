@@ -2,6 +2,7 @@ import { Box, Card, CardActionArea, Stack, Typography } from '@mui/material'
 import { ArrowRight } from 'lucide-react'
 import { Link } from 'react-router'
 import type { Assessment } from '../../data/assessments'
+import { gh } from '../../theme'
 import { AreaIcon } from './AreaIcon'
 import { LevelChip } from './LevelChip'
 
@@ -11,8 +12,8 @@ export function AssessmentCard({ assessment }: { assessment: Assessment }) {
       sx={{
         height: '100%',
         transition: 'border-color 120ms ease',
-        '&:hover': { borderColor: 'primary.main' },
-        '&:hover .explore-link': { color: 'primary.dark' },
+        '&:hover': { borderColor: gh.button.hoverBorder },
+        '&:hover .explore-link': { color: 'primary.light' },
       }}
     >
       <CardActionArea

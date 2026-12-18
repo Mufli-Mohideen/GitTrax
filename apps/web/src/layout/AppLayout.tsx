@@ -4,7 +4,7 @@ import { Menu } from 'lucide-react'
 import { Outlet, useLocation } from 'react-router'
 import { ConnectGitHubPrompt } from '../components/ConnectGitHubPrompt'
 import { useGitHubConnection } from '../context/githubConnection'
-import { SIDEBAR_WIDTH } from '../theme'
+import { gh, SIDEBAR_WIDTH } from '../theme'
 import { Logo } from './Logo'
 import { Sidebar } from './Sidebar'
 
@@ -28,7 +28,7 @@ export function AppLayout() {
           display: { md: 'none' },
           borderBottom: 1,
           borderColor: 'divider',
-          bgcolor: 'background.paper',
+          bgcolor: gh.canvas.inset,
         }}
       >
         <Toolbar variant="dense" sx={{ gap: 1 }}>
@@ -47,7 +47,7 @@ export function AppLayout() {
           ModalProps={{ keepMounted: true }}
           sx={{
             display: { xs: 'block', md: 'none' },
-            '& .MuiDrawer-paper': { width: SIDEBAR_WIDTH },
+            '& .MuiDrawer-paper': { width: SIDEBAR_WIDTH, bgcolor: gh.canvas.inset },
           }}
         >
           <Sidebar onNavigate={() => setMobileOpen(false)} />
@@ -59,6 +59,7 @@ export function AppLayout() {
             display: { xs: 'none', md: 'block' },
             '& .MuiDrawer-paper': {
               width: SIDEBAR_WIDTH,
+              bgcolor: gh.canvas.inset,
               borderRight: 1,
               borderColor: 'divider',
             },

@@ -100,7 +100,7 @@ function CoverageChart({ data }: ChartProps) {
             stroke={chartColors.primary}
             strokeWidth={2}
             dot={{ r: 3, fill: chartColors.primary }}
-            activeDot={{ r: 5 }}
+            activeDot={{ r: 5, stroke: chartColors.background, strokeWidth: 2 }}
           />
         </LineChart>
       </ResponsiveContainer>
@@ -130,7 +130,7 @@ function ReopeningChart({ data }: ChartProps) {
           <YAxis {...axisProps} allowDecimals={false} />
           <Tooltip {...tooltipProps} />
           <Legend {...legendProps} />
-          <Bar dataKey="remainedClosed" name="Remained closed" stackId="issues" fill={chartColors.primary} maxBarSize={28} />
+          <Bar dataKey="remainedClosed" name="Remained closed" stackId="issues" fill={chartColors.positive} maxBarSize={28} />
           <Bar dataKey="reopened" name="Reopened" stackId="issues" fill={chartColors.warning} maxBarSize={28} radius={[3, 3, 0, 0]} />
         </BarChart>
       </ResponsiveContainer>
@@ -212,7 +212,7 @@ function ParticipationChart({ data }: ChartProps) {
             stroke={chartColors.primary}
             strokeWidth={2}
             dot={{ r: 3, fill: chartColors.primary }}
-            activeDot={{ r: 5 }}
+            activeDot={{ r: 5, stroke: chartColors.background, strokeWidth: 2 }}
           />
           <Line
             type="monotone"

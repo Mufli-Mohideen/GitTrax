@@ -26,7 +26,8 @@ other pages can link to filtered evidence or a specific record.
 
 ## Stack
 
-React 19, TypeScript, Material UI, Recharts, Lucide icons and React Router.
+React 19, TypeScript, Material UI, Recharts, Lucide icons and React Router. The UI uses a dark
+theme modelled on GitHub's dark colour palette.
 
 ## Source layout
 
@@ -39,7 +40,7 @@ src/
 ├── layout/       # App shell, sidebar navigation and logo
 ├── pages/        # One component per route
 ├── utils/        # Formatting helpers
-└── theme.ts      # MUI theme and chart colours
+└── theme.ts      # MUI theme (GitHub dark palette) and chart colours
 ```
 
 ## Scripts

@@ -26,11 +26,11 @@ import { PageHeader } from '../components/PageHeader'
 import { assessments, getAssessment } from '../data/assessments'
 import { repositories } from '../data/demo'
 import { activityTypes, evidence, getEvidence, type EvidenceRecord } from '../data/evidence'
+import { gh, monospaceFont as monospace } from '../theme'
 import { formatDate } from '../utils/format'
 
 const ROWS_PER_PAGE = 10
 const ALL = 'all'
-const monospace = 'ui-monospace, SFMono-Regular, Menlo, monospace'
 
 function matchesQuery(record: EvidenceRecord, query: string) {
   if (!query) return true
@@ -101,7 +101,7 @@ export function EvidencePage() {
         <Stack
           direction={{ xs: 'column', md: 'row' }}
           spacing={1.5}
-          sx={{ p: 2, borderBottom: 1, borderColor: 'divider', alignItems: { md: 'center' } }}
+          sx={{ p: 2, borderBottom: 1, borderColor: 'divider', alignItems: { md: 'center' }, bgcolor: gh.canvas.subtle }}
         >
           <TextField
             size="small"

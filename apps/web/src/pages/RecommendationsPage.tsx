@@ -10,6 +10,7 @@ import { PageHeader } from '../components/PageHeader'
 import { getAssessment } from '../data/assessments'
 import { getEvidence } from '../data/evidence'
 import { recommendations, type Recommendation } from '../data/recommendations'
+import { gh, monospaceFont } from '../theme'
 
 export function RecommendationsPage() {
   const { hash } = useLocation()
@@ -69,7 +70,7 @@ function RecommendationItem({ recommendation, first }: { recommendation: Recomme
             to={`/practices/${area.id}`}
             variant="body2"
             color="text.secondary"
-            sx={{ textDecoration: 'none', '&:hover': { color: 'primary.dark', textDecoration: 'underline' } }}
+            sx={{ textDecoration: 'none', '&:hover': { color: 'primary.main', textDecoration: 'underline' } }}
           >
             {area.title}
           </Typography>
@@ -80,7 +81,7 @@ function RecommendationItem({ recommendation, first }: { recommendation: Recomme
           {recommendation.title}
         </Typography>
 
-        <Box sx={{ mt: 1.5, pl: 1.5, borderLeft: 3, borderColor: 'primary.light' }}>
+        <Box sx={{ mt: 1.5, pl: 1.5, borderLeft: 3, borderColor: gh.border.default }}>
           <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 600 }}>
             Observed pattern
           </Typography>
@@ -128,7 +129,8 @@ function RecommendationItem({ recommendation, first }: { recommendation: Recomme
                   color: 'inherit',
                   textDecoration: 'none',
                   transition: 'border-color 120ms ease',
-                  '&:hover': { borderColor: 'primary.main' },
+                  bgcolor: gh.canvas.subtle,
+                  '&:hover': { borderColor: gh.button.hoverBorder },
                 }}
               >
                 <Box sx={{ mt: '2px' }}>
@@ -137,7 +139,7 @@ function RecommendationItem({ recommendation, first }: { recommendation: Recomme
                 <Box sx={{ minWidth: 0 }}>
                   <Stack direction="row" spacing={0.75} sx={{ alignItems: 'center' }}>
                     <Chip label={record.id} size="small" sx={{ height: 20, fontSize: '0.6875rem' }} />
-                    <Typography variant="caption" color="text.secondary" noWrap sx={{ fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace' }}>
+                    <Typography variant="caption" color="text.secondary" noWrap sx={{ fontFamily: monospaceFont }}>
                       {record.repository} {record.reference}
                     </Typography>
                   </Stack>

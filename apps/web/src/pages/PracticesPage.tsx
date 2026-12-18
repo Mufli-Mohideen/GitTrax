@@ -20,6 +20,7 @@ import { DemoDataNotice } from '../components/DemoDataNotice'
 import { PageHeader } from '../components/PageHeader'
 import { assessments, getAssessment, type Assessment } from '../data/assessments'
 import { getRecommendationForArea } from '../data/recommendations'
+import { gh } from '../theme'
 
 export function PracticesPage() {
   const { areaId } = useParams()
@@ -66,7 +67,7 @@ export function PracticesPage() {
               component={Link}
               to={`/practices/${id}`}
               selected={id === assessment.id}
-              sx={{ mb: 0.5, color: id === assessment.id ? 'primary.dark' : 'text.secondary' }}
+              sx={{ mb: 0.5, color: id === assessment.id ? 'text.primary' : 'text.secondary' }}
             >
               <ListItemIcon sx={{ minWidth: 32, color: 'inherit' }}>
                 <Icon size={17} />
@@ -116,7 +117,7 @@ function AssessmentDetail({ assessment }: { assessment: Assessment }) {
           borderTop: 1,
           borderBottom: 1,
           borderColor: 'divider',
-          bgcolor: '#fcfcfd',
+          bgcolor: gh.canvas.subtle,
         }}
       >
         {assessment.metrics.map((metric, index) => (
@@ -160,7 +161,7 @@ function AssessmentDetail({ assessment }: { assessment: Assessment }) {
         <Stack
           direction="row"
           spacing={1.25}
-          sx={{ mt: 3, p: 2, borderRadius: 1, bgcolor: '#f6f8fa', color: 'text.secondary' }}
+          sx={{ mt: 3, p: 2, borderRadius: 1, border: 1, borderColor: 'divider', bgcolor: gh.canvas.subtle, color: 'text.secondary' }}
         >
           <Box sx={{ mt: 0.25, flexShrink: 0 }}>
             <Info size={16} />

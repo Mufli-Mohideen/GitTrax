@@ -6,6 +6,7 @@ import { ConnectGitHubButton } from '../components/ConnectGitHubButton'
 import { PageHeader } from '../components/PageHeader'
 import { useGitHubConnection } from '../context/githubConnection'
 import { analysis, developer, repositories } from '../data/demo'
+import { monospaceFont } from '../theme'
 import { formatDate } from '../utils/format'
 
 export function SettingsPage() {
@@ -53,7 +54,7 @@ export function SettingsPage() {
               <TableBody>
                 {repositories.map((repo) => (
                   <TableRow key={repo.name}>
-                    <TableCell sx={{ fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace', fontSize: '0.8125rem' }}>
+                    <TableCell sx={{ fontFamily: monospaceFont, fontSize: '0.8125rem' }}>
                       {repo.name}
                     </TableCell>
                     <TableCell>{repo.language}</TableCell>

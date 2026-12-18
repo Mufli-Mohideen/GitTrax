@@ -1,10 +1,11 @@
 import { Chip } from '@mui/material'
 import { levelLabels, type AssessmentLevel } from '../../data/assessments'
+import { gh } from '../../theme'
 
 const levelColors: Record<AssessmentLevel, { color: string; bg: string; border: string }> = {
-  strength: { color: '#115e59', bg: '#f0f9f8', border: '#b7e0db' },
-  developing: { color: '#3f4954', bg: '#f4f5f7', border: '#dde1e6' },
-  improvement: { color: '#9a3412', bg: '#fff7ed', border: '#fbd5b5' },
+  strength: { color: gh.success.fg, bg: gh.success.subtle, border: gh.success.muted },
+  developing: { color: gh.fg.muted, bg: gh.neutral.subtle, border: gh.border.default },
+  improvement: { color: gh.attention.fg, bg: gh.attention.subtle, border: gh.attention.muted },
 }
 
 export function LevelChip({ level }: { level: AssessmentLevel }) {
@@ -19,6 +20,7 @@ export function LevelChip({ level }: { level: AssessmentLevel }) {
         border: 1,
         borderColor: colors.border,
         fontSize: '0.75rem',
+        borderRadius: 999,
       }}
     />
   )

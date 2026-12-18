@@ -1,5 +1,6 @@
 import { Alert } from '@mui/material'
 import { Info } from 'lucide-react'
+import { gh } from '../theme'
 
 export function DemoDataNotice() {
   return (
@@ -8,11 +9,11 @@ export function DemoDataNotice() {
       icon={<Info size={18} />}
       sx={{
         mb: 3,
-        bgcolor: '#f6f8fa',
-        color: 'text.secondary',
+        bgcolor: gh.accent.subtle,
+        color: 'text.primary',
         border: 1,
-        borderColor: 'divider',
-        '& .MuiAlert-icon': { color: 'text.secondary' },
+        borderColor: gh.accent.muted,
+        '& .MuiAlert-icon': { color: 'primary.main' },
       }}
     >
       <strong>Demonstration data.</strong> All values are fictional sample data for a single

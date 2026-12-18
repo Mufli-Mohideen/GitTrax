@@ -3,6 +3,7 @@ import { ArrowRight, X } from 'lucide-react'
 import { Link } from 'react-router'
 import { getAssessment } from '../../data/assessments'
 import { signalLabels, type EvidenceRecord } from '../../data/evidence'
+import { gh, monospaceFont } from '../../theme'
 import { formatDate } from '../../utils/format'
 import { SignalIcon } from './SignalIcon'
 
@@ -17,7 +18,7 @@ export function EvidenceDrawer({ record, onClose }: EvidenceDrawerProps) {
       anchor="right"
       open={Boolean(record)}
       onClose={onClose}
-      slotProps={{ paper: { sx: { width: { xs: '100%', sm: 440 } } } }}
+      slotProps={{ paper: { sx: { width: { xs: '100%', sm: 440 }, bgcolor: gh.canvas.overlay, borderLeft: 1, borderColor: 'divider' } } }}
     >
       {record && <EvidenceDetail record={record} onClose={onClose} />}
     </Drawer>
@@ -40,7 +41,7 @@ function EvidenceDetail({ record, onClose }: { record: EvidenceRecord; onClose: 
       <Divider />
 
       <Box sx={{ p: 3 }}>
-        <Typography variant="caption" color="text.secondary" sx={{ fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace' }}>
+        <Typography variant="caption" color="text.secondary" sx={{ fontFamily: monospaceFont }}>
           {record.repository} · {record.reference}
         </Typography>
         <Typography id="evidence-title" variant="h3" sx={{ mt: 0.5 }}>
@@ -73,7 +74,7 @@ function EvidenceDetail({ record, onClose }: { record: EvidenceRecord; onClose: 
           {record.details}
         </Typography>
 
-        <Box component="dl" sx={{ mt: 3, mb: 0, border: 1, borderColor: 'divider', borderRadius: 1 }}>
+        <Box component="dl" sx={{ mt: 3, mb: 0, border: 1, borderColor: 'divider', borderRadius: 1, bgcolor: gh.canvas.default }}>
           {record.facts.map((fact, index) => (
             <Stack
               key={fact.label}

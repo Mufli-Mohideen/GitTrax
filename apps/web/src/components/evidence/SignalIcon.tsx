@@ -3,7 +3,7 @@ import { CircleAlert, CircleCheck, CircleDot } from 'lucide-react'
 import { signalLabels, type EvidenceSignal } from '../../data/evidence'
 
 const signalStyles = {
-  supports: { icon: CircleCheck, color: 'primary.main' },
+  supports: { icon: CircleCheck, color: 'success.main' },
   improvement: { icon: CircleAlert, color: 'warning.main' },
   context: { icon: CircleDot, color: 'text.secondary' },
 } as const
