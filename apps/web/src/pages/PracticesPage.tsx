@@ -19,6 +19,7 @@ import { LevelChip } from '../components/assessment/LevelChip'
 import { DemoDataNotice } from '../components/DemoDataNotice'
 import { PageHeader } from '../components/PageHeader'
 import { assessments, getAssessment, type Assessment } from '../data/assessments'
+import { getRecommendationForArea } from '../data/recommendations'
 
 export function PracticesPage() {
   const { areaId } = useParams()
@@ -85,6 +86,8 @@ export function PracticesPage() {
 }
 
 function AssessmentDetail({ assessment }: { assessment: Assessment }) {
+  const recommendation = getRecommendationForArea(assessment.id)
+
   return (
     <Paper variant="outlined" component="article">
       <Box sx={{ p: { xs: 2.5, sm: 3 } }}>
@@ -167,15 +170,21 @@ function AssessmentDetail({ assessment }: { assessment: Assessment }) {
           </Typography>
         </Stack>
 
-        <Button
-          component={Link}
-          to={`/evidence?area=${assessment.id}`}
-          variant="outlined"
-          endIcon={<ArrowRight size={16} />}
-          sx={{ mt: 3 }}
-        >
-          View related evidence
-        </Button>
+        <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.5} sx={{ mt: 3 }}>
+          <Button
+            component={Link}
+            to={`/evidence?area=${assessment.id}`}
+            variant="outlined"
+            endIcon={<ArrowRight size={16} />}
+          >
+            View related evidence
+          </Button>
+          {recommendation && (
+            <Button component={Link} to={`/recommendations#${recommendation.id}`} endIcon={<ArrowRight size={16} />}>
+              View recommendation
+            </Button>
+          )}
+        </Stack>
       </Box>
     </Paper>
   )
